@@ -27,14 +27,14 @@ function SourceIcon({ type }) {
 }
 
 // ─── Chatbot Component ───────────────────────────────────────────────────────
-const Chatbot = ({ onClose }) => {
+const Chatbot = ({ onClose, initialQuery = '' }) => {
   const [messages, setMessages]   = useState([{
     sender: 'bot',
     text: 'Hello! I\'m the HealthMeds AI Medicine Assistant. Ask me about medicines, health topics, or finding products in our catalog.',
     sources:  [],
     products: [],
   }]);
-  const [input, setInput]         = useState('');
+  const [input, setInput]         = useState(initialQuery);
   const [isLoading, setIsLoading] = useState(false);
 
   // conversationHistory is what we send to the backend for multi-turn context.

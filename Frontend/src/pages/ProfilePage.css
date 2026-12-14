@@ -425,4 +425,91 @@
     padding: 12px;
     font-size: 0.95rem;
   }
-}
+}
+
+/* My Prescriptions Tab */
+.rx-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.rx-history-header h3 {
+  margin: 0;
+}
+
+.rx-history-item {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.rx-history-info {
+  flex: 1;
+  min-width: 240px;
+}
+
+.rx-history-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.rx-status-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: #e8eaed;
+  color: #3c4043;
+}
+
+.rx-status-pill.rx-verified {
+  background: #e6f4ea;
+  color: #137333;
+}
+
+.rx-status-pill.rx-rejected {
+  background: #fce8e6;
+  color: #c5221f;
+}
+
+.rx-status-pill.rx-flagged,
+.rx-status-pill.rx-pending_manual_review {
+  background: #fef7e0;
+  color: #b06000;
+}
+
+.rx-status-pill.rx-pending {
+  background: #e8f0fe;
+  color: #1967d2;
+}
+
+.rx-history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.88rem;
+  color: #5f6368;
+  margin-bottom: 6px;
+}
+
+.rx-history-conditions {
+  font-size: 0.9rem;
+  color: #1967d2;
+  font-weight: 500;
+}
+
+.rx-pharmacist-note {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: #8c5a00;
+  background: #fef7e0;
+  padding: 6px 10px;
+  border-radius: 6px;
+}

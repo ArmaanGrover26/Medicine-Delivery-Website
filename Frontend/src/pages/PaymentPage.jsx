@@ -8,7 +8,7 @@ import { FaRegMoneyBillAlt, FaCreditCard } from 'react-icons/fa';
 
 const PaymentPage = () => {
   const { user, addOrder } = useAuth();
-  const { cartItems, cartTotal, shippingAddress, clearCart } = useCart();
+  const { cartItems, cartTotal, shippingAddress, attachedPrescriptionId, clearCart } = useCart();
   const [paymentMethod, setPaymentMethod] = useState('cod');
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
@@ -27,7 +27,8 @@ const PaymentPage = () => {
         userId: user.id,
         cartItems: cartItems,
         cartTotal: cartTotal,
-        shippingAddress: shippingAddress // Pass the full address object
+        shippingAddress: shippingAddress, // Pass the full address object
+        prescriptionId: attachedPrescriptionId || null,
       };
 
       try {

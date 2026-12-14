@@ -1,5 +1,7 @@
 const express = require('express');
 const router = express.Router();
+const path = require('path');
+const fs = require('fs');
 const pool = require('../db');
 
 // ==========================================
@@ -395,6 +397,94 @@ router.delete('/products/:id', async (req, res) => {
         res.json({ message: "Product deleted successfully." });
     } catch (err) {
         console.error(err.message);
+        res.status(500).send("Server Error");
+    }
+});
+
+// ==========================================
+// PRESCRIPTION VERIFICATION ROUTES
+// ==========================================
+
+// GET all uploaded prescriptions for pharmacist/admin review
+router.get('/prescriptions', async (req, res) => {
+    try {
+        const result = await pool.query(`
+            SELECT
+                p.id, p.user_id, p.original_name, p.file_size, p.mime_type,
+                p.status, p.is_valid_rx, p.validation_notes, p.doctor_name,
+                p.clinic_name, p.prescription_date, p.disease_overview,
+                p.extracted_medicines, p.interaction_warnings,
+                p.pharmacist_notes, p.uploaded_at, p.reviewed_at,
+                u.full_name AS customer_name, u.email AS customer_email, u.phone_number AS customer_phone,
+                (SELECT o.id FROM orders o WHERE o.prescription_id = p.id ORDER BY o.order_date DESC LIMIT 1) AS linked_order_id
+            FROM prescriptions p
+            LEFT JOIN users u ON p.user_id = u.id
+            ORDER BY p.uploaded_at DESC
+        `);
+        res.json(result.rows);
+    } catch (err) {
+        console.error("Error fetching admin prescriptions:", err);
+        res.status(500).send("Server Error");
+    }
+});
+
+// Stream prescription file for admin preview
+router.get('/prescriptions/:id/file', async (req, res) => {
+    try {
+        const result = await pool.query(
+            'SELECT file_path, mime_type FROM prescriptions WHERE id = $1',
+            [req.params.id]
+        );
+        if (result.rows.length === 0) {
+            return res.status(404).json({ message: 'Prescription not found' });
+        }
+        const rx = result.rows[0];
+        if (!rx.file_path || !fs.existsSync(rx.file_path)) {
+            return res.status(404).json({ message: 'File missing on server' });
+        }
+        res.setHeader('Content-Type', rx.mime_type || 'application/octet-stream');
+        res.sendFile(path.resolve(rx.file_path));
+    } catch (err) {
+        console.error("Error serving admin prescription file:", err);
+        res.status(500).send("Server Error");
+    }
+});
+
+// Approve / Reject a prescription
+router.put('/prescriptions/:id/review', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { status, pharmacistNotes } = req.body;
+        const allowed = ['verified', 'rejected', 'pending', 'flagged'];
+        if (!allowed.includes(status)) {
+            return res.status(400).json({ message: 'Invalid status' });
+        }
+
+        const updateRes = await pool.query(
+            `UPDATE prescriptions
+             SET status = $1, pharmacist_notes = $2, reviewed_at = CURRENT_TIMESTAMP
+             WHERE id = $3
+             RETURNING *`,
+            [status, pharmacistNotes || null, id]
+        );
+
+        if (updateRes.rows.length === 0) {
+            return res.status(404).json({ message: 'Prescription not found' });
+        }
+
+        // If verified, advance any linked order from 'Pending Rx Verification' -> 'Processing'
+        if (status === 'verified') {
+            await pool.query(
+                `UPDATE orders
+                 SET status = 'Processing', updated_at = CURRENT_TIMESTAMP
+                 WHERE prescription_id = $1 AND status = 'Pending Rx Verification'`,
+                [id]
+            );
+        }
+
+        res.json({ message: 'Prescription review saved', prescription: updateRes.rows[0] });
+    } catch (err) {
+        console.error("Error reviewing prescription:", err);
         res.status(500).send("Server Error");
     }
 });

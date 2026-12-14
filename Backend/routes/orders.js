@@ -6,24 +6,58 @@ const authMiddleware = require('../middleware/authMiddleware');
 // === CREATE A NEW ORDER ===
 // This is a protected route, so we add the authMiddleware
 router.post('/', authMiddleware, async (req, res) => {
-  const { userId, cartItems, cartTotal, shippingAddress } = req.body;
+  const { userId, cartItems, cartTotal, shippingAddress, prescriptionId } = req.body;
+  const effectiveUserId = req.user?.id || userId;
   const client = await pool.connect(); // Get a client from the pool for transaction
 
   try {
     // Start a transaction
     await client.query('BEGIN');
 
+    // Validate & claim optional prescriptionId (covers guest-upload -> login -> checkout)
+    let validPrescriptionId = null;
+    if (prescriptionId) {
+      const rxRes = await client.query(
+        'SELECT id, user_id FROM prescriptions WHERE id = $1',
+        [prescriptionId]
+      );
+      if (rxRes.rows.length > 0) {
+        const rxRow = rxRes.rows[0];
+        if (!rxRow.user_id) {
+          await client.query('UPDATE prescriptions SET user_id = $1 WHERE id = $2', [
+            effectiveUserId,
+            rxRow.id,
+          ]);
+          validPrescriptionId = rxRow.id;
+        } else if (rxRow.user_id === effectiveUserId) {
+          validPrescriptionId = rxRow.id;
+        }
+      }
+    }
+
+    // Check if any cart items require a prescription
+    const hasRxItems = Array.isArray(cartItems) && cartItems.some((item) => item.rx_required || item.rxRequired);
+    const initialStatus = hasRxItems && validPrescriptionId ? 'Pending Rx Verification' : 'Order Placed';
+
     // 1. Insert into the main 'orders' table
     const orderQuery = `
-      INSERT INTO orders (user_id, total_amount, shipping_name, shipping_address, shipping_phone) 
-      VALUES ($1, $2, $3, $4, $5) RETURNING id
+      INSERT INTO orders (user_id, total_amount, shipping_name, shipping_address, shipping_phone, prescription_id, status) 
+      VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id
     `;
     // Handle both old and new address field names for backward compatibility
     const shippingName = shippingAddress.full_name || shippingAddress.name;
     const shippingAddr = shippingAddress.address_line || shippingAddress.address;
     const shippingPhone = shippingAddress.phone_number || shippingAddress.phone;
 
-    const orderValues = [userId, cartTotal, shippingName, shippingAddr, shippingPhone];
+    const orderValues = [
+      effectiveUserId,
+      cartTotal,
+      shippingName,
+      shippingAddr,
+      shippingPhone,
+      validPrescriptionId,
+      initialStatus,
+    ];
     const newOrder = await client.query(orderQuery, orderValues);
     const orderId = newOrder.rows[0].id;
 

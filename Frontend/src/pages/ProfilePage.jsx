@@ -2,12 +2,37 @@ import React, { useState, useEffect } from 'react';
 import './ProfilePage.css';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
-import { FaUserEdit, FaBoxOpen, FaHeart, FaMapMarkerAlt, FaTrash } from 'react-icons/fa';
+import { FaUserEdit, FaBoxOpen, FaHeart, FaMapMarkerAlt, FaTrash, FaFileMedical } from 'react-icons/fa';
 import { BsArrowLeft } from 'react-icons/bs';
+
+const API = import.meta.env.VITE_API_URL;
 
 const ProfilePage = () => {
   const { user, addresses, deleteAddress, orders } = useAuth(); // Get real orders
   const [activeTab, setActiveTab] = useState('profile');
+  const [prescriptions, setPrescriptions] = useState([]);
+  const [rxLoading, setRxLoading] = useState(false);
+
+  useEffect(() => {
+    if (activeTab !== 'prescriptions' || !user) return;
+    let cancelled = false;
+    const loadPrescriptions = async () => {
+      try {
+        setRxLoading(true);
+        const res = await fetch(`${API}/api/prescriptions`, { credentials: 'include' });
+        if (res.ok) {
+          const data = await res.json();
+          if (!cancelled) setPrescriptions(data);
+        }
+      } catch (err) {
+        console.error('Failed to fetch prescriptions:', err);
+      } finally {
+        if (!cancelled) setRxLoading(false);
+      }
+    };
+    loadPrescriptions();
+    return () => { cancelled = true; };
+  }, [activeTab, user]);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -86,6 +111,64 @@ const ProfilePage = () => {
             </div>
           </div>
         );
+      case 'prescriptions':
+        return (
+          <div>
+            <div className="rx-history-header">
+              <h3>My Prescriptions</h3>
+              <Link to="/upload-prescription" className="track-order-btn">
+                + Upload New Prescription
+              </Link>
+            </div>
+            {rxLoading ? (
+              <p>Loading prescriptions...</p>
+            ) : prescriptions.length > 0 ? (
+              <div className="order-list">
+                {prescriptions.map((rx) => {
+                  const conditions = rx.disease_overview?.possibleConditions || [];
+                  const medCount = Array.isArray(rx.extracted_medicines)
+                    ? rx.extracted_medicines.length
+                    : 0;
+                  return (
+                    <div key={rx.id} className="order-item rx-history-item">
+                      <div className="rx-history-info">
+                        <div className="rx-history-top">
+                          <strong>Rx #{rx.id} — {rx.original_name}</strong>
+                          <span className={`rx-status-pill rx-${rx.status || 'pending'}`}>
+                            {(rx.status || 'pending').replace(/_/g, ' ')}
+                          </span>
+                        </div>
+                        <div className="rx-history-meta">
+                          <span>Uploaded: {new Date(rx.uploaded_at).toLocaleDateString()}</span>
+                          {rx.doctor_name && <span>Doctor: {rx.doctor_name}</span>}
+                          <span>{medCount} medicine(s) detected</span>
+                        </div>
+                        {conditions.length > 0 && (
+                          <div className="rx-history-conditions">
+                            AI Overview: {conditions.join(', ')}
+                          </div>
+                        )}
+                        {rx.pharmacist_notes && (
+                          <div className="rx-pharmacist-note">
+                            Pharmacist Note: {rx.pharmacist_notes}
+                          </div>
+                        )}
+                      </div>
+                      <Link
+                        to={`/upload-prescription?rxId=${rx.id}`}
+                        className="track-order-btn"
+                      >
+                        View Overview &amp; Refill
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p>You haven&apos;t uploaded any prescriptions yet.</p>
+            )}
+          </div>
+        );
       case 'wishlist':
         return (
           <div>
@@ -151,6 +234,9 @@ const ProfilePage = () => {
             </button>
             <button onClick={() => setActiveTab('orders')} className={activeTab === 'orders' ? 'active' : ''}>
               <FaBoxOpen /> Orders
+            </button>
+            <button onClick={() => setActiveTab('prescriptions')} className={activeTab === 'prescriptions' ? 'active' : ''}>
+              <FaFileMedical /> My Prescriptions
             </button>
             <button onClick={() => setActiveTab('wishlist')} className={activeTab === 'wishlist' ? 'active' : ''}>
               <FaHeart /> Wishlist

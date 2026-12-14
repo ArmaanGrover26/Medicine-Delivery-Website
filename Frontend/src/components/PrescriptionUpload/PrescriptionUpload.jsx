@@ -11,18 +11,18 @@ const PrescriptionUpload = () => {
     <div className="prescription-container">
       <div className="prescription-left">
         <BsFileEarmarkMedicalFill className="prescription-icon" />
-        <h3>Order with Prescription</h3>
-        <p>Upload a prescription and we will deliver your medicines.</p>
+        <h3>Order with AI Prescription Reader</h3>
+        <p>Upload your prescription to auto-add medicines to your cart and get an instant Gemini AI health overview.</p>
         <button className="upload-btn" onClick={() => navigate('/upload-prescription')}>
-          <FaUpload /> Upload
+          <FaUpload /> Upload Prescription
         </button>
       </div>
       <div className="prescription-right">
         <h4>How does this work?</h4>
         <ol className="steps-list">
-          <li>Upload a photo of your prescription</li>
-          <li>Add delivery address and place the order</li>
-          <li>Now, sit back! Your medicines will get delivered at your doorstep</li>
+          <li>Upload a photo or PDF of your prescription</li>
+          <li>Gemini AI reads your medicines, checks safety &amp; explains the condition</li>
+          <li>Review the pre-matched cart items and order in one click</li>
         </ol>
       </div>
     </div>

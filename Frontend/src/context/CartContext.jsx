@@ -16,11 +16,24 @@ export const CartProvider = ({ children }) => {
     const savedAddress = localStorage.getItem('shippingAddress');
     return savedAddress ? JSON.parse(savedAddress) : null;
   });
+  const [attachedPrescriptionId, setAttachedPrescriptionId] = useState(() => {
+    const savedRxId = localStorage.getItem('attachedPrescriptionId');
+    return savedRxId ? JSON.parse(savedRxId) : null;
+  });
 
   // Save cart items to localStorage whenever they change
   useEffect(() => {
     localStorage.setItem('cartItems', JSON.stringify(cartItems));
   }, [cartItems]);
+
+  // Save attached prescription ID to localStorage whenever it changes
+  useEffect(() => {
+    if (attachedPrescriptionId) {
+      localStorage.setItem('attachedPrescriptionId', JSON.stringify(attachedPrescriptionId));
+    } else {
+      localStorage.removeItem('attachedPrescriptionId');
+    }
+  }, [attachedPrescriptionId]);
 
   // Save shipping address to localStorage whenever it changes
   useEffect(() => {
@@ -31,21 +44,46 @@ export const CartProvider = ({ children }) => {
     }
   }, [shippingAddress]);
 
-  // Function to add a product to the cart
-  const addToCart = (product) => {
+  // Function to add a product to the cart (supports optional quantity)
+  const addToCart = (product, quantity = 1) => {
+    const safeQty = Math.max(1, parseInt(quantity, 10) || 1);
     setCartItems(prevItems => {
-      // Check if the item is already in the cart
       const existingItem = prevItems.find(item => item.id === product.id);
       if (existingItem) {
-        // If it exists, just increase the quantity
         return prevItems.map(item =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+          item.id === product.id ? { ...item, quantity: item.quantity + safeQty } : item
         );
       } else {
-        // If it's a new item, add it to the cart with quantity 1
-        return [...prevItems, { ...product, quantity: 1 }];
+        return [...prevItems, { ...product, quantity: safeQty }];
       }
     });
+  };
+
+  // Batch add multiple products (e.g. from AI Prescription Reader)
+  const addMultipleToCart = (items, prescriptionId = null) => {
+    if (!Array.isArray(items) || items.length === 0) return;
+
+    setCartItems(prevItems => {
+      const updated = [...prevItems];
+      for (const entry of items) {
+        const product = entry.product || entry;
+        const safeQty = Math.max(1, parseInt(entry.quantity, 10) || 1);
+        const existingIndex = updated.findIndex(item => item.id === product.id);
+        if (existingIndex >= 0) {
+          updated[existingIndex] = {
+            ...updated[existingIndex],
+            quantity: updated[existingIndex].quantity + safeQty,
+          };
+        } else {
+          updated.push({ ...product, quantity: safeQty });
+        }
+      }
+      return updated;
+    });
+
+    if (prescriptionId) {
+      setAttachedPrescriptionId(prescriptionId);
+    }
   };
 
   // Function to remove an item from the cart
@@ -79,6 +117,8 @@ export const CartProvider = ({ children }) => {
     localStorage.removeItem('cartItems');
     setShippingAddress(null);
     localStorage.removeItem('shippingAddress');
+    setAttachedPrescriptionId(null);
+    localStorage.removeItem('attachedPrescriptionId');
   };
 
   // Calculate the total price of all items in the cart
@@ -89,7 +129,10 @@ export const CartProvider = ({ children }) => {
     cartItems,
     shippingAddress, // 2. Export the address
     setShippingAddress, // 3. Export the function to set it
+    attachedPrescriptionId,
+    setAttachedPrescriptionId,
     addToCart,
+    addMultipleToCart,
     removeFromCart,
     increaseQuantity,
     decreaseQuantity,

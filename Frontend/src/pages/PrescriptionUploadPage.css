@@ -283,3 +283,679 @@
         flex-direction: column;
     }
 }
+
+/* ─── AI Prescription Reader & Results Styles ─── */
+.upload-container.results-wide {
+    max-width: 1020px;
+}
+
+.upload-options-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
+.language-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: #3c4043;
+    font-weight: 600;
+}
+
+.language-toggle select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #dadce0;
+    background: #fff;
+    font-size: 0.95rem;
+    color: #202124;
+    cursor: pointer;
+}
+
+.patient-notes-box {
+    margin-bottom: 24px;
+}
+
+.patient-notes-box label {
+    display: block;
+    font-weight: 600;
+    color: #3c4043;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.patient-notes-box textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #dadce0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+}
+
+.patient-notes-box textarea:focus {
+    outline: none;
+    border-color: #4285F4;
+}
+
+/* Analyzing Stepper */
+.analyzing-panel {
+    text-align: center;
+    padding: 50px 20px;
+    background: #f8faff;
+    border-radius: 12px;
+    border: 1px solid #d2e3fc;
+}
+
+.analyzing-spinner {
+    width: 52px;
+    height: 52px;
+    border: 4px solid #d2e3fc;
+    border-top-color: #1a73e8;
+    border-radius: 50%;
+    margin: 0 auto 20px auto;
+    animation: rxSpin 0.9s linear infinite;
+}
+
+@keyframes rxSpin {
+    to { transform: rotate(360deg); }
+}
+
+.analyzing-steps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.step-pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #e8eaed;
+    color: #5f6368;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.step-pill.active {
+    background: #1a73e8;
+    color: #fff;
+}
+
+/* Results Top Bar & Metadata */
+.rx-results-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rx-results-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e8eaed;
+}
+
+.rx-id-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #202124;
+    flex-wrap: wrap;
+}
+
+.rx-ok-icon {
+    color: #34a853;
+    font-size: 1.25rem;
+}
+
+.rx-topbar-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.rx-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #dadce0;
+    background: #fff;
+    color: #3c4043;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rx-secondary-btn:hover {
+    background: #f1f3f4;
+}
+
+.rx-alert-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.rx-alert-box.alert-warning {
+    background: #fef7e0;
+    border: 1px solid #f9ab00;
+    color: #7a4f01;
+}
+
+.rx-metadata-banner {
+    border-radius: 12px;
+    padding: 18px 20px;
+    border: 1px solid #dadce0;
+    background: #f8f9fa;
+}
+
+.rx-metadata-banner.flagged {
+    border-color: #f9ab00;
+    background: #fffbeb;
+}
+
+.rx-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.meta-label {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    color: #5f6368;
+    margin-bottom: 4px;
+}
+
+.rx-validation-issues {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed #e0b400;
+    color: #8c5a00;
+    font-size: 0.92rem;
+}
+
+.rx-validation-issues ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* Cards */
+.rx-card {
+    background: #fff;
+    border: 1px solid #e8eaed;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.rx-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.rx-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rx-card-title h2,
+.rx-card-title h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #202124;
+}
+
+.card-icon-blue { color: #1a73e8; font-size: 1.4rem; }
+.card-icon-green { color: #1e8e3e; font-size: 1.4rem; }
+.card-icon-amber { color: #e37400; font-size: 1.35rem; }
+
+.ask-ai-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    background: #1a73e8;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ask-ai-btn:hover {
+    background: #1557b0;
+}
+
+/* Disease Overview */
+.disease-overview-card {
+    background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    border-color: #d2e3fc;
+}
+
+.condition-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.pills-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #5f6368;
+}
+
+.condition-pill {
+    padding: 5px 12px;
+    background: #e8f0fe;
+    color: #1967d2;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.overview-summary,
+.overview-how-help {
+    color: #3c4043;
+    line-height: 1.6;
+    margin: 0 0 12px 0;
+}
+
+.overview-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.overview-subbox {
+    padding: 14px 16px;
+    border-radius: 10px;
+}
+
+.overview-subbox h4 {
+    margin: 0 0 8px 0;
+    font-size: 0.98rem;
+}
+
+.overview-subbox ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.tips-box {
+    background: #e6f4ea;
+    color: #137333;
+}
+
+.urgent-box {
+    background: #fce8e6;
+    color: #a50e0e;
+}
+
+.medical-disclaimer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #f1f3f4;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #5f6368;
+}
+
+/* Safety Card */
+.safety-card {
+    background: #fff8e1;
+    border-color: #f9ab00;
+}
+
+.safety-list {
+    margin: 12px 0 0 0;
+    padding-left: 20px;
+    color: #6b4400;
+    line-height: 1.6;
+}
+
+.safety-list li.safety-high {
+    color: #b31412;
+}
+
+/* Badges */
+.rx-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-green { background: #e6f4ea; color: #137333; }
+.badge-amber { background: #fef7e0; color: #b06000; }
+.badge-red { background: #fce8e6; color: #c5221f; }
+.badge-blue { background: #e8f0fe; color: #1967d2; }
+.badge-purple { background: #f3e8fd; color: #7627bb; }
+
+/* Matched Medicines List */
+.selected-subtotal {
+    font-size: 1rem;
+    color: #202124;
+}
+
+.matched-meds-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.matched-med-row {
+    display: grid;
+    grid-template-columns: auto 72px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid #e8eaed;
+    border-radius: 10px;
+    background: #fff;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.matched-med-row.is-selected {
+    border-color: #34a853;
+    background: #f6fcf8;
+}
+
+.matched-med-row.is-oos {
+    opacity: 0.78;
+    background: #fafafa;
+}
+
+.med-check-col input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #34a853;
+}
+
+.med-thumb {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border: 1px solid #e8eaed;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.med-badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.med-info-col h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.05rem;
+    color: #202124;
+}
+
+.med-rx-line {
+    margin: 0 0 4px 0;
+    font-size: 0.9rem;
+    color: #3c4043;
+}
+
+.med-mfg {
+    margin: 0;
+    font-size: 0.84rem;
+    color: #5f6368;
+}
+
+.oos-alternatives {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.alt-add-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #1a73e8;
+    background: #e8f0fe;
+    color: #1967d2;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.med-price-qty-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.med-price-group {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.med-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #202124;
+}
+
+.med-mrp {
+    font-size: 0.85rem;
+    color: #5f6368;
+    text-decoration: line-through;
+}
+
+.rx-qty-control {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.rx-qty-control button {
+    border: none;
+    background: #f1f3f4;
+    padding: 6px 10px;
+    cursor: pointer;
+    color: #202124;
+    display: flex;
+    align-items: center;
+}
+
+.rx-qty-control span {
+    padding: 0 12px;
+    font-weight: 600;
+}
+
+.unmatched-section {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #f8f9fa;
+    border: 1px dashed #dadce0;
+}
+
+.unmatched-section h4 {
+    margin: 0 0 6px 0;
+    color: #3c4043;
+}
+
+.unmatched-hint {
+    margin: 0 0 10px 0;
+    font-size: 0.88rem;
+    color: #5f6368;
+}
+
+.cart-added-toast {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #e6f4ea;
+    color: #137333;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.rx-cart-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.rx-add-cart-btn,
+.rx-checkout-btn {
+    flex: 1;
+    min-width: 210px;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.rx-add-cart-btn {
+    background: #34a853;
+    color: #fff;
+}
+
+.rx-checkout-btn {
+    background: #1a73e8;
+    color: #fff;
+}
+
+.rx-add-cart-btn:disabled,
+.rx-checkout-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Dosage Timetable */
+.timetable-wrapper {
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+.dosage-timetable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.dosage-timetable th,
+.dosage-timetable td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e8eaed;
+    text-align: left;
+}
+
+.dosage-timetable th {
+    background: #f8f9fa;
+    color: #3c4043;
+    font-weight: 600;
+}
+
+.med-purpose {
+    font-size: 0.82rem;
+    color: #5f6368;
+}
+
+/* RAG Sources */
+.rag-sources-card h4 {
+    margin: 0 0 12px 0;
+    color: #3c4043;
+}
+
+.rag-chips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.rag-chip {
+    padding: 12px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    border: 1px solid #e8eaed;
+    font-size: 0.85rem;
+}
+
+.rag-chip strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #1a73e8;
+}
+
+@media (max-width: 768px) {
+    .matched-med-row {
+        grid-template-columns: auto 56px 1fr;
+    }
+
+    .med-price-qty-col {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+@media print {
+    .prescription-upload-page {
+        background: #fff;
+        padding: 0;
+    }
+    .upload-container {
+        box-shadow: none;
+        padding: 0;
+    }
+    .rx-topbar-actions,
+    .ask-ai-btn,
+    .rx-cart-cta-row {
+        display: none !important;
+    }
+}

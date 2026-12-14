@@ -3,6 +3,7 @@ import Sidebar from './Sidebar';
 import Dashboard from './Dashboard';
 import ManageMedicines from './ManageMedicines';
 import Orders from './Orders';
+import Prescriptions from './Prescriptions';
 import Customers from './Customers';
 import Riders from './Riders';
 import { FaBars, FaTimes } from 'react-icons/fa';
@@ -38,6 +39,7 @@ const pageTitles = {
   'dashboard': 'Dashboard',
   'manage-medicines': 'Manage Medicines',
   'orders': 'Orders',
+  'prescriptions': 'Prescriptions',
   'customers': 'Customers',
   'riders': 'Delivery Fleet',
 };
@@ -62,6 +64,8 @@ function AdminDashboardPage({ onLogout }) {
         return <ManageMedicines />;
       case 'orders':
         return <Orders orders={orders} setOrders={setOrders} />;
+      case 'prescriptions':
+        return <Prescriptions />;
       case 'customers':
         return <Customers customers={customers} setCustomers={setCustomers} />;
       case 'riders':

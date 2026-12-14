@@ -1,6 +1,6 @@
 import React from 'react';
 import './Sidebar.css';
-import { FaTachometerAlt, FaBoxes, FaUser, FaClipboardList, FaHeartbeat, FaMotorcycle, FaSignOutAlt } from 'react-icons/fa';
+import { FaTachometerAlt, FaBoxes, FaUser, FaClipboardList, FaHeartbeat, FaMotorcycle, FaSignOutAlt, FaFileMedical } from 'react-icons/fa';
 import { Link, useNavigate } from 'react-router-dom';
 
 const Sidebar = ({ currentPage, setCurrentPage, isOpen, onLogout }) => {
@@ -43,6 +43,13 @@ const Sidebar = ({ currentPage, setCurrentPage, isOpen, onLogout }) => {
         >
           <div className="menu-icon"><FaClipboardList /></div>
           Orders
+        </li>
+        <li
+          className={`menu-item ${currentPage === 'prescriptions' ? 'active' : ''}`}
+          onClick={() => setCurrentPage('prescriptions')}
+        >
+          <div className="menu-icon"><FaFileMedical /></div>
+          Prescriptions
         </li>
         <li
           className={`menu-item ${currentPage === 'customers' ? 'active' : ''}`}

@@ -252,3 +252,54 @@
 .proceed-btn:hover {
   transform: scale(1.02);
 }
+
+.rx-attached-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem;
+  background-color: #e8f0fe;
+  border: 1px solid #4285f4;
+  color: #1967d2;
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.rx-detach-btn {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: #c5221f;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.rx-warning-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0.85rem;
+  background-color: #fef7e0;
+  border: 1px solid #f9ab00;
+  color: #8c5a00;
+  border-radius: var(--border-radius);
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+
+.rx-warning-banner p {
+  margin: 0.25rem 0 0.4rem 0;
+}
+
+.rx-upload-link {
+  color: #1a73e8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rx-upload-link:hover {
+  text-decoration: underline;
+}

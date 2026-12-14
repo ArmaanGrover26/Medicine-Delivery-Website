@@ -3,12 +3,20 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import './CartPage.css';
-import { FaTrash } from 'react-icons/fa';
+import { FaTrash, FaFilePrescription, FaExclamationTriangle } from 'react-icons/fa';
 import { BsArrowLeft } from 'react-icons/bs';
 
 const CartPage = () => {
-  const { cartItems, increaseQuantity, decreaseQuantity, removeFromCart } = useCart();
+  const {
+    cartItems,
+    increaseQuantity,
+    decreaseQuantity,
+    removeFromCart,
+    attachedPrescriptionId,
+    setAttachedPrescriptionId,
+  } = useCart();
   const { user } = useAuth();
+  const hasRxRequiredItems = cartItems.some(item => item.rx_required || item.rxRequired);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -93,6 +101,32 @@ const CartPage = () => {
             <div className="savings-banner">
               You will save ₹{totalDiscount.toFixed(2)} on this order
             </div>
+
+            {attachedPrescriptionId ? (
+              <div className="rx-attached-banner">
+                <FaFilePrescription />
+                <span>Prescription attached (#RX-{attachedPrescriptionId})</span>
+                <button
+                  type="button"
+                  className="rx-detach-btn"
+                  onClick={() => setAttachedPrescriptionId(null)}
+                  title="Detach prescription"
+                >
+                  Remove
+                </button>
+              </div>
+            ) : hasRxRequiredItems ? (
+              <div className="rx-warning-banner">
+                <FaExclamationTriangle />
+                <div>
+                  <strong>Prescription Recommended</strong>
+                  <p>One or more items in your cart require a valid prescription.</p>
+                  <Link to="/upload-prescription" className="rx-upload-link">
+                    Upload Prescription with AI Reader →
+                  </Link>
+                </div>
+              </div>
+            ) : null}
 
             {user ? (
               // This is the fix: It is now a Link that navigates to /checkout
